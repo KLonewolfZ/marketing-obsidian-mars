@@ -2,3 +2,6 @@
 .obsidian/workspace*.json
 .trash/
 .DS_Store
+__pycache__/
+.pytest_cache/
+node_modules/

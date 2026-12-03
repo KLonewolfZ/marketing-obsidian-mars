@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แดชบอร์ดลูกค้า Subscription</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{
+  --color-fg:#1b2329;--color-fg-muted:#5d6a73;--color-bg:#ffffff;--color-panel:#f7f9fa;--color-border-line:#e1e6e9;
+  --series-1:#2f6fd0;--series-2:#a9c2e6;--series-3:#e08a2c;--series-4:#5aa36b;
+  --cds-chart-grid:#e6eaed;--cds-chart-axis:#c9d0d5;--cds-chart-reference:#7c8790;--cds-chart-muted:#c3cbd1;
+  --cds-text-secondary:#5d6a73;--cds-surface-popover:#ffffff;--cds-border:#d5dce1;--cds-shadow-popover:0 4px 14px rgba(20,30,40,.12);
+  --font-anthropic-sans:"IBM Plex Sans Thai",system-ui,sans-serif;--font-anthropic-serif:"Noto Serif Thai",Georgia,serif;
+  --cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:19px;--cds-font-size-title:32px;--cds-font-weight-medium:600;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:40px;--cds-pad-lg:20px;--cds-radius:10px;
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root{
+  --color-fg:#e7ecef;--color-fg-muted:#9aa7b0;--color-bg:#11171b;--color-panel:#182026;--color-border-line:#27323a;
+  --series-1:#6ea2f0;--series-2:#34507a;--series-3:#e9a35a;--series-4:#79c08a;
+  --cds-chart-grid:#253037;--cds-chart-axis:#3a4750;--cds-chart-reference:#8b98a1;--cds-chart-muted:#3b4852;
+  --cds-text-secondary:#9aa7b0;--cds-surface-popover:#1d262d;--cds-border:#33414a;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.4);
+  color-scheme:dark}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.6}
+.page{max-width:1100px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left)) 64px max(16px,env(safe-area-inset-right))}
+.dash-select{font:inherit;color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 10px}
+.dash-skeleton{color:transparent;background:var(--color-panel);border-radius:4px}
+.cd-foot{margin-top:40px;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+</style>
+</head>
+<body>
+<div class="page">
+<style>
+.cd{display:grid;gap:var(--cds-gap-xl);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.cd h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.cd h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.cd p{margin:0}
+.cd-head{display:grid;gap:var(--cds-gap-sm)}
+.cd-lead{color:var(--color-fg);max-width:70ch;line-height:1.6}
+.cd-tag{justify-self:start;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);border:1px solid var(--color-border-line);border-radius:999px;padding:2px 10px}
+.cd-num{font-variant-numeric:tabular-nums}
+.cd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.cd-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0;display:grid;gap:var(--cds-gap-xs)}
+.cd-card .lbl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cd-card .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.15}
+.cd-card .sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cd-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.cd-sec{display:grid;gap:var(--cds-gap-md);align-content:start}
+.cd-sec .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cd-split{display:grid;gap:var(--cds-gap-sm);min-height:72px}
+.cd-split .bar{display:flex;height:36px;border-radius:6px;overflow:hidden}
+.cd-split .bar div{height:100%}
+.cd-split .legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-lg);font-size:var(--cds-font-size-body)}
+.cd-split .legend span{display:inline-flex;align-items:center;gap:6px}
+.cd-split i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.cd-chart{position:relative;min-height:240px}
+.cd-chart svg{display:block;width:100%}
+.cd-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.cd-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.cd-pk{display:grid;gap:var(--cds-gap-md);min-height:120px}
+.cd-pk .row{display:grid;gap:4px}
+.cd-pk .top{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);flex-wrap:wrap}
+.cd-pk .track{height:12px;border-radius:6px;background:var(--cds-chart-grid);overflow:hidden}
+.cd-pk .fill{height:100%;border-radius:6px}
+.cd-pk .meta{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cd-tbar{display:flex;justify-content:space-between;align-items:center;gap:var(--cds-gap-sm);flex-wrap:wrap}
+.cd-tbl{overflow:auto;max-height:440px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.cd-tbl table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.cd-tbl th,.cd-tbl td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.cd-tbl th{position:sticky;top:0;background:var(--color-panel);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.cd-tbl td.r,.cd-tbl th.r{text-align:right}
+.cd-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line)}
+.cd-pill.paid{border-color:transparent;color:var(--color-bg)}
+.cd-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 0}
+.cd-msg{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+</style>
+
+<div class="cd" lang="th">
+  <header class="cd-head" id="overview">
+    <span class="cd-tag">ข้อมูลตัวอย่าง</span>
+    <h1>ลูกค้า Subscription</h1>
+    <p class="cd-lead">ลูกค้าทั้งหมด <b class="cd-num dash-skeleton" data-draw="total" data-source="summary" data-field="total" data-row="0">—</b> ราย เป็นผู้ใช้ฟรี <b class="cd-num dash-skeleton" data-draw="free" data-source="summary" data-field="free" data-row="0">—</b> ราย และผู้ใช้แบบจ่ายเงิน <b class="cd-num dash-skeleton" data-draw="paid" data-source="summary" data-field="paid" data-row="0">—</b> ราย คิดเป็น <b class="cd-num dash-skeleton" data-draw="paid_pct" data-source="summary" data-field="paid_pct" data-row="0">—</b> ของทั้งหมด สร้างรายได้ <b class="cd-num dash-skeleton" data-draw="mrr" data-source="summary" data-field="mrr" data-row="0">—</b> บาทต่อเดือน</p>
+  </header>
+
+  <section class="cd-kpis" id="kpis">
+    <div class="cd-card" id="kpi-total"><span class="lbl">ลูกค้าทั้งหมด</span><span class="big cd-num dash-skeleton" data-draw="total" data-source="summary" data-field="total" data-row="0">—</span><span class="sub">ราย</span></div>
+    <div class="cd-card" id="kpi-free"><span class="lbl">ใช้ฟรี</span><span class="big cd-num dash-skeleton" data-draw="free" data-source="summary" data-field="free" data-row="0">—</span><span class="sub">คิดเป็น <span class="cd-num" data-draw="free_pct" data-source="summary" data-field="free_pct" data-row="0">—</span></span></div>
+    <div class="cd-card" id="kpi-paid"><span class="lbl">จ่ายเงิน</span><span class="big cd-num dash-skeleton" data-draw="paid" data-source="summary" data-field="paid" data-row="0">—</span><span class="sub">คิดเป็น <span class="cd-num" data-draw="paid_pct" data-source="summary" data-field="paid_pct" data-row="0">—</span></span></div>
+    <div class="cd-card" id="kpi-mrr"><span class="lbl">รายได้ต่อเดือน (MRR)</span><span class="big cd-num dash-skeleton" data-draw="mrr" data-source="summary" data-field="mrr" data-row="0">—</span><span class="sub">บาท จากลูกค้าที่จ่ายเงิน</span></div>
+  </section>
+
+  <section class="cd-sec" id="split">
+    <h2>สัดส่วนผู้ใช้ฟรีกับผู้ใช้แบบจ่ายเงิน</h2>
+    <div class="cd-split" data-draw="split" data-source="summary"></div>
+  </section>
+
+  <div class="cd-two">
+    <section class="cd-sec" id="monthly">
+      <h2>ลูกค้าสมัครใหม่รายเดือน</h2>
+      <p class="note">แยกตามแผน · ปี 2026 · ชี้ที่แท่งเพื่อดูตัวเลข</p>
+      <div class="cd-chart" data-draw="monthly" data-source="monthly"></div>
+    </section>
+    <section class="cd-sec" id="packages">
+      <h2>ลูกค้าที่จ่ายเงินแยกตามแพ็กเกจ</h2>
+      <p class="note">จำนวนลูกค้าและรายได้ต่อเดือนของแต่ละแพ็กเกจ</p>
+      <div class="cd-pk" data-draw="packages" data-source="packages"></div>
+    </section>
+  </div>
+
+  <section class="cd-sec" id="conversion">
+    <h2>อัตราเปลี่ยนจากฟรีเป็นจ่ายเงิน</h2>
+    <p class="cd-lead">อัปเกรดเป็นจ่ายเงินแล้ว <b class="cd-num dash-skeleton" data-draw="up-n" data-source="upgrade_stats" data-field="upgraded" data-row="0">—</b> ราย จากลูกค้าทั้งหมด <b class="cd-num dash-skeleton" data-draw="total" data-source="summary" data-field="total" data-row="0">—</b> ราย ครึ่งหนึ่งอัปเกรดภายใน <b class="cd-num dash-skeleton" data-draw="up-median" data-source="upgrade_stats" data-field="median_days" data-row="0">—</b> วันหลังสมัคร และ <b class="cd-num dash-skeleton" data-draw="up-same" data-source="upgrade_stats" data-field="same_day" data-row="0">—</b> รายจ่ายเงินตั้งแต่วันที่สมัคร</p>
+
+    <div class="cd-kpis">
+      <div class="cd-card" id="kpi-conv"><span class="lbl">อัปเกรดแล้ว (สะสม)</span><span class="big cd-num dash-skeleton" data-draw="paid_pct" data-source="summary" data-field="paid_pct" data-row="0">—</span><span class="sub">ของลูกค้าทั้งหมด</span></div>
+      <div class="cd-card" id="kpi-median"><span class="lbl">ระยะเวลาอัปเกรด (มัธยฐาน)</span><span class="big cd-num dash-skeleton" data-draw="up-median" data-source="upgrade_stats" data-field="median_days" data-row="0">—</span><span class="sub">วันหลังสมัคร</span></div>
+      <div class="cd-card" id="kpi-avg"><span class="lbl">ระยะเวลาอัปเกรด (เฉลี่ย)</span><span class="big cd-num dash-skeleton" data-draw="up-avg" data-source="upgrade_stats" data-field="avg_days" data-row="0">—</span><span class="sub">วันหลังสมัคร</span></div>
+    </div>
+
+    <h3 class="cd-h3">อัตราอัปเกรดรายเดือน</h3>
+    <p class="note">จำนวนที่อัปเกรดในเดือนนั้น ÷ ผู้ใช้ฟรีที่มีอยู่ในเดือนนั้น (ฟรีตอนต้นเดือน + สมัครใหม่ระหว่างเดือน) · ชี้ที่จุดเพื่อดูตัวเลข</p>
+    <div class="cd-chart" data-draw="up-rate" data-source="upgrade_rate"></div>
+
+    <h3 class="cd-h3">อัปเกรดภายในกี่วันหลังสมัคร แยกตามเดือนที่สมัคร</h3>
+    <p class="note">เปอร์เซ็นต์ของลูกค้าที่สมัครในเดือนนั้นซึ่งอัปเกรดภายใน 30 / 60 / 90 วัน · ช่อง “ยังไม่ครบ” คือกลุ่มที่สมัครยังไม่ถึงจำนวนวันนั้น ณ วันที่ข้อมูล 30/11/2026</p>
+    <div class="cd-tbl">
+      <table data-source="cohorts" data-row-key="month" aria-label="อัตราอัปเกรดตามกลุ่มเดือนที่สมัคร">
+        <thead><tr>
+          <th>เดือนที่สมัคร</th>
+          <th class="r" data-field="signups">สมัคร (ราย)</th>
+          <th class="r" data-field="d30">ภายใน 30 วัน</th>
+          <th class="r" data-field="d60">ภายใน 60 วัน</th>
+          <th class="r" data-field="d90">ภายใน 90 วัน</th>
+        </tr></thead>
+        <tbody data-draw="cohorts"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="cd-sec" id="list">
+    <div class="cd-tbar">
+      <h2>รายชื่อลูกค้า</h2>
+      <select class="dash-select" id="plan-filter" aria-label="กรองตามแผน">
+        <option value="">ทุกแผน</option>
+        <option value="Free">ใช้ฟรี</option>
+        <option value="Paid">จ่ายเงิน</option>
+      </select>
+    </div>
+    <p class="cd-msg">แสดง <span class="cd-num" data-draw="shown">—</span> ราย เรียงจากสมัครล่าสุด</p>
+    <div class="cd-tbl">
+      <table data-source="customers" data-row-key="customer" aria-label="รายชื่อลูกค้า">
+        <thead><tr>
+          <th data-field="customer">ลูกค้า</th>
+          <th data-field="plan">แผน</th>
+          <th data-field="package">แพ็กเกจ</th>
+          <th class="r" data-field="monthly_fee">ค่าบริการ/เดือน (บาท)</th>
+          <th data-field="signup_date">วันที่สมัคร</th>
+          <th data-field="upgrade_date">วันที่อัปเกรด</th>
+          <th data-field="status">สถานะ</th>
+        </tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<p class="cd-foot">ข้อมูลตัวอย่าง 200 ราย (สุ่มสร้าง ไม่ใช่ข้อมูลลูกค้าจริง) · ข้อมูลถึงวันที่ 30/11/2026 · แก้ข้อมูลได้ในบล็อก <code>customers-csv</code> ท้ายไฟล์นี้</p>
+</div>
+<script type="text/csv" id="customers-csv">
+customer,plan,package,monthly_fee,signup_date,upgrade_date,status
+ลูกค้า 001,Free,,,2026-09-15,,active
+ลูกค้า 002,Paid,Basic,299,2026-06-19,2026-06-23,active
+ลูกค้า 003,Paid,Basic,299,2026-03-30,2026-04-12,active
+ลูกค้า 004,Paid,Basic,299,2026-02-18,2026-04-07,active
+ลูกค้า 005,Free,,,2026-08-27,,active
+ลูกค้า 006,Free,,,2026-04-08,,active
+ลูกค้า 007,Paid,Basic,299,2026-05-03,2026-05-09,active
+ลูกค้า 008,Free,,,2026-06-21,,active
+ลูกค้า 009,Free,,,2026-04-09,,active
+ลูกค้า 010,Free,,,2026-02-21,,active
+ลูกค้า 011,Paid,Basic,299,2026-04-05,2026-04-09,active
+ลูกค้า 012,Free,,,2026-10-18,,active
+ลูกค้า 013,Free,,,2026-03-16,,active
+ลูกค้า 014,Free,,,2026-09-24,,active
+ลูกค้า 015,Paid,Basic,299,2026-03-07,2026-04-07,active
+ลูกค้า 016,Free,,,2026-02-09,,active
+ลูกค้า 017,Paid,Basic,299,2026-07-18,2026-07-18,active
+ลูกค้า 018,Free,,,2026-09-15,,active
+ลูกค้า 019,Paid,Basic,299,2026-10-01,2026-10-01,active
+ลูกค้า 020,Paid,Basic,299,2026-08-21,2026-09-24,active
+ลูกค้า 021,Free,,,2026-03-29,,active
+ลูกค้า 022,Free,,,2026-08-23,,active
+ลูกค้า 023,Paid,Basic,299,2026-09-05,2026-10-13,active
+ลูกค้า 024,Free,,,2026-02-17,,active
+ลูกค้า 025,Free,,,2026-04-19,,active
+ลูกค้า 026,Free,,,2026-10-17,,active
+ลูกค้า 027,Free,,,2026-06-01,,active
+ลูกค้า 028,Paid,Basic,299,2026-09-23,2026-09-26,active
+ลูกค้า 029,Free,,,2026-04-26,,active
+ลูกค้า 030,Paid,Pro,599,2026-04-17,2026-06-06,active
+ลูกค้า 031,Paid,Basic,299,2026-08-25,2026-09-03,active
+ลูกค้า 032,Free,,,2026-03-28,,active
+ลูกค้า 033,Paid,Pro,599,2026-07-17,2026-08-05,active
+ลูกค้า 034,Paid,Pro,599,2026-10-25,2026-10-25,active
+ลูกค้า 035,Paid,Basic,299,2026-05-30,2026-05-30,active
+ลูกค้า 036,Paid,Pro,599,2026-01-26,2026-03-07,active
+ลูกค้า 037,Free,,,2026-04-10,,active
+ลูกค้า 038,Free,,,2026-07-18,,active
+ลูกค้า 039,Paid,Pro,599,2026-03-24,2026-05-18,active
+ลูกค้า 040,Paid,Basic,299,2026-10-26,2026-11-19,active
+ลูกค้า 041,Free,,,2026-05-16,,active
+ลูกค้า 042,Free,,,2026-02-12,,active
+ลูกค้า 043,Free,,,2026-05-11,,active
+ลูกค้า 044,Free,,,2026-01-21,,active
+ลูกค้า 045,Paid,Basic,299,2026-08-09,2026-08-09,active
+ลูกค้า 046,Free,,,2026-11-06,,active
+ลูกค้า 047,Free,,,2026-05-18,,active
+ลูกค้า 048,Paid,Basic,299,2026-05-17,2026-06-28,active
+ลูกค้า 049,Paid,Basic,299,2026-08-30,2026-09-19,active
+ลูกค้า 050,Paid,Basic,299,2026-03-11,2026-03-11,active
+ลูกค้า 051,Paid,Pro,599,2026-03-17,2026-03-17,active
+ลูกค้า 052,Free,,,2026-01-10,,active
+ลูกค้า 053,Paid,Basic,299,2026-01-30,2026-04-02,active
+ลูกค้า 054,Free,,,2026-03-29,,active
+ลูกค้า 055,Free,,,2026-10-15,,active
+ลูกค้า 056,Paid,Pro,599,2026-09-21,2026-10-03,active
+ลูกค้า 057,Paid,Pro,599,2026-02-18,2026-03-17,active
+ลูกค้า 058,Paid,Basic,299,2026-03-21,2026-03-31,active
+ลูกค้า 059,Free,,,2026-09-12,,active
+ลูกค้า 060,Free,,,2026-04-03,,active
+ลูกค้า 061,Free,,,2026-09-02,,active
+ลูกค้า 062,Free,,,2026-07-07,,active
+ลูกค้า 063,Paid,Basic,299,2026-11-03,2026-11-25,active
+ลูกค้า 064,Free,,,2026-06-14,,active
+ลูกค้า 065,Free,,,2026-04-04,,active
+ลูกค้า 066,Free,,,2026-06-02,,active
+ลูกค้า 067,Paid,Basic,299,2026-08-19,2026-10-02,active
+ลูกค้า 068,Paid,Basic,299,2026-01-29,2026-02-08,active
+ลูกค้า 069,Free,,,2026-06-27,,active
+ลูกค้า 070,Paid,Basic,299,2026-05-11,2026-05-21,active
+ลูกค้า 071,Free,,,2026-08-24,,active
+ลูกค้า 072,Free,,,2026-08-16,,active
+ลูกค้า 073,Paid,Basic,299,2026-01-17,2026-07-21,active
+ลูกค้า 074,Paid,Basic,299,2026-03-26,2026-04-30,active
+ลูกค้า 075,Paid,Basic,299,2026-09-14,2026-11-30,active
+ลูกค้า 076,Paid,Basic,299,2026-11-03,2026-11-16,active
+ลูกค้า 077,Free,,,2026-07-31,,active
+ลูกค้า 078,Paid,Basic,299,2026-07-01,2026-07-01,active
+ลูกค้า 079,Paid,Basic,299,2026-08-20,2026-09-04,active
+ลูกค้า 080,Free,,,2026-07-04,,active
+ลูกค้า 081,Paid,Pro,599,2026-06-22,2026-10-17,active
+ลูกค้า 082,Free,,,2026-03-02,,active
+ลูกค้า 083,Free,,,2026-02-14,,active
+ลูกค้า 084,Free,,,2026-01-20,,active
+ลูกค้า 085,Free,,,2026-02-13,,active
+ลูกค้า 086,Free,,,2026-03-05,,active
+ลูกค้า 087,Paid,Basic,299,2026-08-14,2026-09-01,active
+ลูกค้า 088,Paid,Pro,599,2026-02-13,2026-03-08,active
+ลูกค้า 089,Free,,,2026-09-24,,active
+ลูกค้า 090,Paid,Basic,299,2026-04-14,2026-05-11,active
+ลูกค้า 091,Paid,Pro,599,2026-09-05,2026-09-19,active
+ลูกค้า 092,Paid,Basic,299,2026-01-05,2026-01-20,active
+ลูกค้า 093,Free,,,2026-09-27,,active
+ลูกค้า 094,Free,,,2026-04-06,,active
+ลูกค้า 095,Free,,,2026-06-04,,active
+ลูกค้า 096,Paid,Pro,599,2026-11-01,2026-11-13,active
+ลูกค้า 097,Paid,Basic,299,2026-05-20,2026-06-24,active
+ลูกค้า 098,Paid,Basic,299,2026-06-06,2026-06-12,active
+ลูกค้า 099,Paid,Basic,299,2026-07-14,2026-07-14,active
+ลูกค้า 100,Paid,Pro,599,2026-07-07,2026-07-07,active
+ลูกค้า 101,Paid,Basic,299,2026-10-08,2026-11-04,active
+ลูกค้า 102,Paid,Basic,299,2026-06-26,2026-07-18,active
+ลูกค้า 103,Free,,,2026-07-20,,active
+ลูกค้า 104,Free,,,2026-05-12,,active
+ลูกค้า 105,Paid,Basic,299,2026-01-24,2026-02-21,active
+ลูกค้า 106,Free,,,2026-09-12,,active
+ลูกค้า 107,Free,,,2026-07-01,,active
+ลูกค้า 108,Free,,,2026-10-22,,active
+ลูกค้า 109,Free,,,2026-02-16,,active
+ลูกค้า 110,Free,,,2026-07-08,,active
+ลูกค้า 111,Free,,,2026-10-24,,active
+ลูกค้า 112,Free,,,2026-11-08,,active
+ลูกค้า 113,Free,,,2026-01-02,,active
+ลูกค้า 114,Paid,Pro,599,2026-09-14,2026-10-19,active
+ลูกค้า 115,Free,,,2026-08-12,,active
+ลูกค้า 116,Free,,,2026-03-12,,active
+ลูกค้า 117,Paid,Basic,299,2026-01-12,2026-03-01,active
+ลูกค้า 118,Free,,,2026-02-20,,active
+ลูกค้า 119,Free,,,2026-09-25,,active
+ลูกค้า 120,Free,,,2026-10-14,,active
+ลูกค้า 121,Paid,Basic,299,2026-03-11,2026-03-11,active
+ลูกค้า 122,Free,,,2026-09-24,,active
+ลูกค้า 123,Paid,Basic,299,2026-05-05,2026-07-02,active
+ลูกค้า 124,Free,,,2026-11-17,,active
+ลูกค้า 125,Free,,,2026-03-02,,active
+ลูกค้า 126,Free,,,2026-09-10,,active
+ลูกค้า 127,Free,,,2026-10-30,,active
+ลูกค้า 128,Free,,,2026-02-21,,active
+ลูกค้า 129,Free,,,2026-07-07,,active
+ลูกค้า 130,Free,,,2026-11-02,,active
+ลูกค้า 131,Free,,,2026-01-14,,active
+ลูกค้า 132,Paid,Pro,599,2026-07-15,2026-08-03,active
+ลูกค้า 133,Paid,Pro,599,2026-01-04,2026-01-13,active
+ลูกค้า 134,Free,,,2026-09-06,,active
+ลูกค้า 135,Free,,,2026-03-26,,active
+ลูกค้า 136,Free,,,2026-06-26,,active
+ลูกค้า 137,Paid,Basic,299,2026-08-13,2026-08-13,active
+ลูกค้า 138,Paid,Basic,299,2026-03-06,2026-04-28,active
+ลูกค้า 139,Paid,Pro,599,2026-11-08,2026-11-24,active
+ลูกค้า 140,Free,,,2026-04-11,,active
+ลูกค้า 141,Paid,Basic,299,2026-09-07,2026-11-30,active
+ลูกค้า 142,Paid,Pro,599,2026-10-10,2026-11-22,active
+ลูกค้า 143,Free,,,2026-08-10,,active
+ลูกค้า 144,Free,,,2026-02-27,,active
+ลูกค้า 145,Paid,Basic,299,2026-01-16,2026-01-25,active
+ลูกค้า 146,Free,,,2026-09-23,,active
+ลูกค้า 147,Paid,Pro,599,2026-08-24,2026-09-27,active
+ลูกค้า 148,Free,,,2026-09-27,,active
+ลูกค้า 149,Free,,,2026-04-09,,active
+ลูกค้า 150,Paid,Basic,299,2026-10-21,2026-11-23,active
+ลูกค้า 151,Free,,,2026-07-17,,active
+ลูกค้า 152,Paid,Basic,299,2026-07-20,2026-07-20,active
+ลูกค้า 153,Free,,,2026-07-13,,active
+ลูกค้า 154,Paid,Basic,299,2026-06-11,2026-06-14,active
+ลูกค้า 155,Free,,,2026-01-09,,active
+ลูกค้า 156,Free,,,2026-10-09,,active
+ลูกค้า 157,Free,,,2026-01-21,,active
+ลูกค้า 158,Free,,,2026-03-22,,active
+ลูกค้า 159,Paid,Pro,599,2026-03-24,2026-06-19,active
+ลูกค้า 160,Free,,,2026-09-26,,active
+ลูกค้า 161,Free,,,2026-07-24,,active
+ลูกค้า 162,Free,,,2026-04-19,,active
+ลูกค้า 163,Free,,,2026-05-03,,active
+ลูกค้า 164,Free,,,2026-11-14,,active
+ลูกค้า 165,Free,,,2026-01-28,,active
+ลูกค้า 166,Free,,,2026-07-25,,active
+ลูกค้า 167,Free,,,2026-10-31,,active
+ลูกค้า 168,Free,,,2026-09-01,,active
+ลูกค้า 169,Free,,,2026-09-05,,active
+ลูกค้า 170,Free,,,2026-09-08,,active
+ลูกค้า 171,Free,,,2026-07-16,,active
+ลูกค้า 172,Paid,Pro,599,2026-02-23,2026-03-12,active
+ลูกค้า 173,Free,,,2026-11-07,,active
+ลูกค้า 174,Paid,Basic,299,2026-10-23,2026-10-23,active
+ลูกค้า 175,Paid,Pro,599,2026-09-10,2026-09-20,active
+ลูกค้า 176,Free,,,2026-11-01,,active
+ลูกค้า 177,Free,,,2026-04-12,,active
+ลูกค้า 178,Free,,,2026-10-08,,active
+ลูกค้า 179,Free,,,2026-01-16,,active
+ลูกค้า 180,Paid,Basic,299,2026-09-22,2026-11-29,active
+ลูกค้า 181,Paid,Pro,599,2026-07-17,2026-07-25,active
+ลูกค้า 182,Free,,,2026-02-08,,active
+ลูกค้า 183,Paid,Basic,299,2026-10-10,2026-11-13,active
+ลูกค้า 184,Paid,Pro,599,2026-05-27,2026-08-20,active
+ลูกค้า 185,Free,,,2026-03-06,,active
+ลูกค้า 186,Free,,,2026-06-18,,active
+ลูกค้า 187,Free,,,2026-03-19,,active
+ลูกค้า 188,Paid,Basic,299,2026-05-19,2026-05-31,active
+ลูกค้า 189,Free,,,2026-05-03,,active
+ลูกค้า 190,Paid,Basic,299,2026-08-19,2026-10-13,active
+ลูกค้า 191,Free,,,2026-10-15,,active
+ลูกค้า 192,Free,,,2026-02-09,,active
+ลูกค้า 193,Paid,Basic,299,2026-04-28,2026-05-15,active
+ลูกค้า 194,Free,,,2026-04-11,,active
+ลูกค้า 195,Free,,,2026-01-19,,active
+ลูกค้า 196,Paid,Basic,299,2026-06-16,2026-07-30,active
+ลูกค้า 197,Free,,,2026-01-09,,active
+ลูกค้า 198,Free,,,2026-08-06,,active
+ลูกค้า 199,Free,,,2026-07-27,,active
+ลูกค้า 200,Free,,,2026-07-06,,active
+</script>
+<script>
+// Minimal stand-in for the dashboard runtime: reads the CSV embedded in this file,
+// runs the calculations and draws every [data-draw] element.
+(function () {
+  const raw = document.getElementById('customers-csv').textContent.trim();
+  const sources = { customers: { status: 'ok', data: d3.csvParse(raw) } };
+  const calcs = {}, draws = {};
+  const cache = {};
+  function data(id) {
+    if (sources[id]) return sources[id];
+    if (cache[id]) return cache[id];
+    const c = calcs[id];
+    if (!c) return { status: 'missing', data: [] };
+    const inputs = c.inputs.map((i) => data(i).data);
+    return (cache[id] = { status: 'ok', data: c.fn(...inputs) });
+  }
+  function run(name) {
+    for (const el of document.querySelectorAll(`[data-draw="${name}"]`)) {
+      try { draws[name](el); } catch (e) { console.error(name, e); }
+    }
+  }
+  window.dash = {
+    colors: ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)'],
+    calc: (id, def) => { calcs[id] = def; },
+    data,
+    draw: (name, fn) => { if (fn) draws[name] = fn; else if (draws[name]) run(name); },
+    onData: (fn) => fn(),
+  };
+  window.addEventListener('DOMContentLoaded', () => {
+    Object.keys(draws).forEach(run);
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => Object.keys(draws).forEach(run), 150); });
+  });
+})();
+</script>
+<script>
+const num = (v) => (v == null || v === '' ? null : +v);
+
+dash.calc('summary', {
+  title: 'สรุปจำนวนลูกค้าและรายได้',
+  description: 'นับลูกค้าแต่ละแผน คิดสัดส่วน และรวมค่าบริการต่อเดือนของลูกค้าที่จ่ายเงิน',
+  inputs: ['customers'],
+  fn: (customers) => {
+    const total = customers.length;
+    const paid = customers.filter((c) => c.plan === 'Paid').length;
+    const free = customers.filter((c) => c.plan === 'Free').length;
+    const mrr = customers.reduce((s, c) => s + (c.monthly_fee == null || c.monthly_fee === '' ? 0 : +c.monthly_fee), 0);
+    const pct = (n) => (total ? Math.round((n / total) * 1000) / 10 : 0);
+    return [{ total, free, paid, free_pct: pct(free), paid_pct: pct(paid), mrr }];
+  },
+});
+
+dash.calc('monthly', {
+  title: 'ลูกค้าสมัครใหม่รายเดือน',
+  description: 'นับลูกค้าที่สมัครในแต่ละเดือน แยกเป็นใช้ฟรีและจ่ายเงิน',
+  inputs: ['customers'],
+  fn: (customers) => {
+    const m = new Map();
+    for (const c of customers) {
+      const k = String(c.signup_date || '').slice(0, 7);
+      if (!k) continue;
+      if (!m.has(k)) m.set(k, { month: k, free: 0, paid: 0, total: 0 });
+      const r = m.get(k);
+      if (c.plan === 'Paid') r.paid++; else r.free++;
+      r.total++;
+    }
+    return [...m.values()].sort((a, b) => (a.month < b.month ? -1 : 1));
+  },
+});
+
+dash.calc('packages', {
+  title: 'ลูกค้าที่จ่ายเงินแยกตามแพ็กเกจ',
+  description: 'นับลูกค้าที่จ่ายเงินในแต่ละแพ็กเกจ และรวมค่าบริการต่อเดือน',
+  inputs: ['customers'],
+  fn: (customers) => {
+    const m = new Map();
+    for (const c of customers.filter((c) => c.plan === 'Paid')) {
+      const k = c.package || 'ไม่ระบุ';
+      if (!m.has(k)) m.set(k, { package: k, customers: 0, revenue: 0 });
+      const r = m.get(k);
+      r.customers++;
+      r.revenue += c.monthly_fee == null || c.monthly_fee === '' ? 0 : +c.monthly_fee;
+    }
+    return [...m.values()].sort((a, b) => b.customers - a.customers);
+  },
+});
+
+dash.calc('upgrade_stats', {
+  title: 'สถิติการอัปเกรด',
+  description: 'จำนวนลูกค้าที่อัปเกรด และจำนวนวันจากวันสมัครถึงวันอัปเกรด (มัธยฐาน ค่าเฉลี่ย และจ่ายเงินในวันแรก)',
+  inputs: ['customers'],
+  fn: (customers) => {
+    const day = (s) => Date.parse(s + 'T00:00:00Z') / 86400000;
+    const days = customers.filter((c) => c.upgrade_date).map((c) => day(c.upgrade_date) - day(c.signup_date)).sort((a, b) => a - b);
+    const n = days.length;
+    const median = n ? (n % 2 ? days[(n - 1) / 2] : (days[n / 2 - 1] + days[n / 2]) / 2) : null;
+    const avg = n ? Math.round((days.reduce((s, d) => s + d, 0) / n) * 10) / 10 : null;
+    return [{ upgraded: n, median_days: median, avg_days: avg, same_day: days.filter((d) => d === 0).length }];
+  },
+});
+
+dash.calc('upgrade_rate', {
+  title: 'อัตราอัปเกรดรายเดือน',
+  description: 'จำนวนที่อัปเกรดในเดือน หารด้วยผู้ใช้ฟรีที่มีอยู่ในเดือนนั้น (ฟรีตอนต้นเดือนรวมกับผู้สมัครใหม่ระหว่างเดือน)',
+  inputs: ['customers'],
+  fn: (customers) => {
+    const months = [...new Set(customers.map((c) => String(c.signup_date || '').slice(0, 7)).filter(Boolean))].sort();
+    return months.map((m) => {
+      const start = m + '-01';
+      const [y, mo] = m.split('-').map(Number);
+      const next = mo === 12 ? `${y + 1}-01-01` : `${y}-${String(mo + 1).padStart(2, '0')}-01`;
+      const pool = customers.filter((c) => c.signup_date < next && (!c.upgrade_date || c.upgrade_date >= start));
+      const upgrades = pool.filter((c) => c.upgrade_date && c.upgrade_date < next).length;
+      return { month: m, free_pool: pool.length, upgrades, rate: pool.length ? Math.round((upgrades / pool.length) * 1000) / 10 : 0 };
+    });
+  },
+});
+
+dash.calc('cohorts', {
+  title: 'อัปเกรดภายใน 30/60/90 วัน ตามเดือนที่สมัคร',
+  description: 'ในลูกค้าที่สมัครแต่ละเดือน มีกี่เปอร์เซ็นต์ที่อัปเกรดภายใน 30, 60 และ 90 วัน ข้อมูลถึงวันที่ 30/11/2026 กลุ่มที่สมัครยังไม่ครบจำนวนวันจะเว้นว่าง',
+  inputs: ['customers'],
+  fn: (customers) => {
+    const asOf = Date.parse('2026-11-30T00:00:00Z') / 86400000;
+    const day = (s) => Date.parse(s + 'T00:00:00Z') / 86400000;
+    const m = new Map();
+    for (const c of customers) {
+      const k = String(c.signup_date || '').slice(0, 7);
+      if (!k) continue;
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(c);
+    }
+    return [...m.keys()].sort().map((k) => {
+      const list = m.get(k);
+      const lastSignup = Math.max(...list.map((c) => day(c.signup_date)));
+      const within = (n) => {
+        if (lastSignup + n > asOf) return null;
+        const hit = list.filter((c) => c.upgrade_date && day(c.upgrade_date) - day(c.signup_date) <= n).length;
+        return Math.round((hit / list.length) * 1000) / 10;
+      };
+      return { month: k, signups: list.length, d30: within(30), d60: within(60), d90: within(90) };
+    });
+  },
+});
+const fmt = d3.format(',');
+const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const monthLabel = (k) => TH_MONTHS[+k.slice(5, 7) - 1] || k;
+const PAID = () => dash.colors[0];
+const FREE = () => dash.colors[1] || 'var(--cds-chart-muted)';
+
+function waiting(el, d, placeholder) {
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); return true; }
+  el.classList.remove('dash-skeleton');
+  if (d.status !== 'ok' || !d.data || !d.data.length) {
+    if (placeholder) placeholder(d); else el.textContent = '—';
+    return true;
+  }
+  return false;
+}
+function failMsg(el, d) {
+  el.replaceChildren();
+  if (d.status === 'error') {
+    const p = document.createElement('p');
+    p.className = 'cd-msg';
+    p.textContent = 'โหลดข้อมูลส่วนนี้ไม่สำเร็จ';
+    el.append(p);
+  }
+}
+
+for (const [name, f] of [['total', fmt], ['free', fmt], ['paid', fmt], ['mrr', fmt], ['paid_pct', (v) => v + '%'], ['free_pct', (v) => v + '%']]) {
+  dash.draw(name, (el) => {
+    const s = dash.data('summary');
+    if (waiting(el, s)) return;
+    el.textContent = f(s.data[0][name]);
+  });
+}
+
+dash.draw('split', (el) => {
+  const s = dash.data('summary');
+  if (waiting(el, s, (d) => failMsg(el, d))) return;
+  const r = s.data[0];
+  const bar = document.createElement('div');
+  bar.className = 'bar';
+  bar.setAttribute('role', 'img');
+  bar.setAttribute('aria-label', `ใช้ฟรี ${r.free} ราย (${r.free_pct}%) จ่ายเงิน ${r.paid} ราย (${r.paid_pct}%)`);
+  const a = document.createElement('div'); a.style.width = r.free_pct + '%'; a.style.background = FREE();
+  const b = document.createElement('div'); b.style.width = r.paid_pct + '%'; b.style.background = PAID();
+  bar.append(a, b);
+  const lg = document.createElement('div');
+  lg.className = 'legend cd-num';
+  const item = (color, label, field, pctField) => {
+    const sp = document.createElement('span');
+    const i = document.createElement('i'); i.style.background = color;
+    const t = document.createElement('span'); t.textContent = label + ' ';
+    const n = document.createElement('b'); n.textContent = fmt(r[field]);
+    n.dataset.source = 'summary'; n.dataset.field = field; n.dataset.row = '0';
+    const u = document.createElement('span'); u.textContent = ' ราย · ';
+    const p = document.createElement('span'); p.textContent = r[pctField] + '%';
+    p.dataset.source = 'summary'; p.dataset.field = pctField; p.dataset.row = '0';
+    sp.append(i, t, n, u, p);
+    return sp;
+  };
+  lg.append(item(FREE(), 'ใช้ฟรี', 'free', 'free_pct'), item(PAID(), 'จ่ายเงิน', 'paid', 'paid_pct'));
+  el.replaceChildren(bar, lg);
+});
+
+dash.draw('monthly', (el) => {
+  const d = dash.data('monthly');
+  if (waiting(el, d, (x) => failMsg(el, x))) return;
+  const rows = d.data;
+  const w = Math.max(260, el.clientWidth || 600), h = 240;
+  const m = { top: 12, right: 8, bottom: 28, left: 34 };
+  const x = d3.scaleBand().domain(rows.map((r) => r.month)).range([m.left, w - m.right]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).nice().range([h - m.bottom, m.top]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h)
+    .attr('role', 'img').attr('aria-label', 'แผนภูมิแท่งจำนวนลูกค้าสมัครใหม่รายเดือน แยกใช้ฟรีและจ่ายเงิน');
+  svg.append('g').selectAll('line').data(y.ticks(4)).join('line')
+    .attr('x1', m.left).attr('x2', w - m.right).attr('y1', (t) => y(t)).attr('y2', (t) => y(t))
+    .style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(y.ticks(4)).join('text')
+    .attr('x', m.left - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => t);
+  const step = x.bandwidth() < 22 ? 2 : 1;
+  svg.append('g').selectAll('text').data(rows.filter((_, i) => i % step === 0)).join('text')
+    .attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', h - 8).attr('text-anchor', 'middle').text((r) => monthLabel(r.month));
+  const g = svg.append('g');
+  g.selectAll('rect.f').data(rows).join('rect').attr('class', 'f')
+    .attr('x', (r) => x(r.month)).attr('width', x.bandwidth())
+    .attr('y', (r) => y(r.free)).attr('height', (r) => y(0) - y(r.free)).style('fill', FREE());
+  g.selectAll('rect.p').data(rows).join('rect').attr('class', 'p')
+    .attr('x', (r) => x(r.month)).attr('width', x.bandwidth())
+    .attr('y', (r) => y(r.free + r.paid)).attr('height', (r) => y(r.free) - y(r.free + r.paid)).style('fill', PAID());
+  const tip = document.createElement('div');
+  tip.className = 'cd-tip'; tip.hidden = true;
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(r.month) - (x.step() - x.bandwidth()) / 2).attr('width', x.step())
+    .attr('y', m.top).attr('height', h - m.top - m.bottom).style('fill', 'transparent')
+    .on('pointerenter pointermove', (ev, r) => {
+      tip.textContent = `${monthLabel(r.month)} ${r.month.slice(0, 4)} · ใช้ฟรี ${r.free} · จ่ายเงิน ${r.paid} · รวม ${r.total} ราย`;
+      tip.hidden = false;
+      const box = el.getBoundingClientRect();
+      const tx = Math.min(Math.max(0, ev.clientX - box.left + 12), box.width - tip.offsetWidth);
+      tip.style.left = Math.max(0, tx) + 'px';
+      tip.style.top = Math.max(0, ev.clientY - box.top - 40) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+  const lg = document.createElement('div');
+  lg.className = 'cd-split';
+  lg.style.minHeight = '0';
+  const legend = document.createElement('div'); legend.className = 'legend';
+  for (const [c, t] of [[FREE(), 'ใช้ฟรี'], [PAID(), 'จ่ายเงิน']]) {
+    const sp = document.createElement('span'); const i = document.createElement('i'); i.style.background = c;
+    sp.append(i, document.createTextNode(t)); legend.append(sp);
+  }
+  lg.append(legend);
+  el.replaceChildren(svg.node(), lg, tip);
+});
+
+dash.draw('packages', (el) => {
+  const d = dash.data('packages');
+  if (waiting(el, d, (x) => failMsg(el, x))) return;
+  const max = d3.max(d.data, (r) => r.customers) || 1;
+  const nodes = d.data.map((r, i) => {
+    const row = document.createElement('div'); row.className = 'row';
+    const top = document.createElement('div'); top.className = 'top';
+    const name = document.createElement('b'); name.textContent = r.package;
+    const cnt = document.createElement('span'); cnt.className = 'cd-num';
+    const n = document.createElement('span'); n.textContent = fmt(r.customers);
+    n.dataset.source = 'packages'; n.dataset.field = 'customers'; n.dataset.where = 'package=' + encodeURIComponent(r.package);
+    cnt.append(n, document.createTextNode(' ราย'));
+    top.append(name, cnt);
+    const track = document.createElement('div'); track.className = 'track';
+    track.setAttribute('role', 'img'); track.setAttribute('aria-label', `${r.package} ${r.customers} ราย`);
+    const fill = document.createElement('div'); fill.className = 'fill';
+    fill.style.width = (r.customers / max) * 100 + '%'; fill.style.background = dash.colors[i % dash.colors.length];
+    track.append(fill);
+    const meta = document.createElement('span'); meta.className = 'meta cd-num';
+    const rv = document.createElement('span'); rv.textContent = fmt(r.revenue);
+    rv.dataset.source = 'packages'; rv.dataset.field = 'revenue'; rv.dataset.where = 'package=' + encodeURIComponent(r.package);
+    meta.append(document.createTextNode('รายได้ '), rv, document.createTextNode(' บาท/เดือน'));
+    row.append(top, track, meta);
+    return row;
+  });
+  el.replaceChildren(...nodes);
+});
+
+for (const [name, field] of [['up-n', 'upgraded'], ['up-median', 'median_days'], ['up-avg', 'avg_days'], ['up-same', 'same_day']]) {
+  dash.draw(name, (el) => {
+    const s = dash.data('upgrade_stats');
+    if (waiting(el, s)) return;
+    const v = s.data[0][field];
+    el.textContent = v == null ? '—' : fmt(v);
+  });
+}
+
+dash.draw('up-rate', (el) => {
+  const d = dash.data('upgrade_rate');
+  if (waiting(el, d, (x) => failMsg(el, x))) return;
+  const rows = d.data;
+  const w = Math.max(260, el.clientWidth || 600), h = 240;
+  const m = { top: 16, right: 16, bottom: 28, left: 40 };
+  const x = d3.scalePoint().domain(rows.map((r) => r.month)).range([m.left, w - m.right]).padding(0.3);
+  const y = d3.scaleLinear().domain([0, Math.max(10, d3.max(rows, (r) => r.rate) || 0)]).nice().range([h - m.bottom, m.top]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h)
+    .attr('role', 'img').attr('aria-label', 'กราฟเส้นอัตราอัปเกรดจากฟรีเป็นจ่ายเงินรายเดือน');
+  const ticks = y.ticks(4);
+  svg.append('g').selectAll('line').data(ticks).join('line')
+    .attr('x1', m.left).attr('x2', w - m.right).attr('y1', (t) => y(t)).attr('y2', (t) => y(t))
+    .style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text')
+    .attr('x', m.left - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => t + '%');
+  const step = (w - m.left - m.right) / Math.max(1, rows.length) < 30 ? 2 : 1;
+  svg.append('g').selectAll('text').data(rows.filter((_, i) => i % step === 0)).join('text')
+    .attr('x', (r) => x(r.month)).attr('y', h - 8).attr('text-anchor', 'middle').text((r) => monthLabel(r.month));
+  svg.append('path').datum(rows)
+    .attr('d', d3.line().x((r) => x(r.month)).y((r) => y(r.rate)))
+    .style('fill', 'none').style('stroke', PAID()).style('stroke-width', 2);
+  svg.append('g').selectAll('circle').data(rows).join('circle')
+    .attr('cx', (r) => x(r.month)).attr('cy', (r) => y(r.rate)).attr('r', 4)
+    .style('fill', PAID()).style('stroke', 'var(--color-bg)').style('stroke-width', 1.5);
+  const last = rows[rows.length - 1];
+  if (last) {
+    svg.append('text').attr('x', x(last.month)).attr('y', y(last.rate) - 10).attr('text-anchor', 'end')
+      .style('fill', 'var(--color-fg)').text(last.rate + '%');
+  }
+  const tip = document.createElement('div');
+  tip.className = 'cd-tip'; tip.hidden = true;
+  const band = rows.length > 1 ? x(rows[1].month) - x(rows[0].month) : w - m.left - m.right;
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(r.month) - band / 2).attr('width', band)
+    .attr('y', m.top).attr('height', h - m.top - m.bottom).style('fill', 'transparent')
+    .on('pointerenter pointermove', (ev, r) => {
+      tip.textContent = `${monthLabel(r.month)} ${r.month.slice(0, 4)} · อัปเกรด ${r.upgrades} จากผู้ใช้ฟรี ${r.free_pool} ราย · ${r.rate}%`;
+      tip.hidden = false;
+      const box = el.getBoundingClientRect();
+      tip.style.left = Math.max(0, Math.min(ev.clientX - box.left + 12, box.width - tip.offsetWidth)) + 'px';
+      tip.style.top = Math.max(0, ev.clientY - box.top - 40) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('cohorts', (el) => {
+  const d = dash.data('cohorts');
+  if (d.status !== 'ok') {
+    el.replaceChildren();
+    if (d.status === 'error') {
+      const tr = document.createElement('tr'); const td = document.createElement('td');
+      td.colSpan = 5; td.className = 'cd-msg'; td.textContent = 'โหลดข้อมูลส่วนนี้ไม่สำเร็จ';
+      tr.append(td); el.append(tr);
+    }
+    return;
+  }
+  el.replaceChildren(...d.data.map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.month;
+    const cell = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
+    const pct = (v) => (v == null ? 'ยังไม่ครบ' : v + '%');
+    tr.append(cell(monthLabel(r.month) + ' ' + r.month.slice(0, 4)), cell(fmt(r.signups), 'r'), cell(pct(r.d30), 'r'), cell(pct(r.d60), 'r'), cell(pct(r.d90), 'r'));
+    return tr;
+  }));
+});
+const fmtDate = (s) => { const [y, mo, da] = String(s || '').split('-'); return da ? `${da}/${mo}/${y}` : '—'; };
+function filteredRows() {
+  const d = dash.data('customers');
+  if (d.status !== 'ok') return null;
+  const sel = document.getElementById('plan-filter');
+  const plan = sel ? sel.value : '';
+  return d.data.filter((c) => !plan || c.plan === plan)
+    .sort((a, b) => (a.signup_date < b.signup_date ? 1 : -1));
+}
+
+dash.draw('rows', (el) => {
+  const d = dash.data('customers');
+  if (d.status !== 'ok') {
+    el.replaceChildren();
+    if (d.status === 'error') {
+      const tr = document.createElement('tr'); const td = document.createElement('td');
+      td.colSpan = 7; td.className = 'cd-msg'; td.textContent = 'โหลดรายชื่อลูกค้าไม่สำเร็จ';
+      tr.append(td); el.append(tr);
+    }
+    return;
+  }
+  const rows = filteredRows();
+  el.replaceChildren(...rows.map((c) => {
+    const tr = document.createElement('tr');
+    const cell = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
+    const planTd = document.createElement('td');
+    const pill = document.createElement('span');
+    pill.className = 'cd-pill' + (c.plan === 'Paid' ? ' paid' : '');
+    if (c.plan === 'Paid') pill.style.background = PAID();
+    pill.textContent = c.plan === 'Paid' ? 'จ่ายเงิน' : 'ใช้ฟรี';
+    planTd.append(pill);
+    const fee = num(c.monthly_fee);
+    tr.append(cell(c.customer), planTd, cell(c.package || '—'), cell(fee == null ? '—' : fmt(fee), 'r'), cell(fmtDate(c.signup_date)), cell(c.upgrade_date ? fmtDate(c.upgrade_date) : '—'), cell(c.status === 'active' ? 'ใช้งานอยู่' : (c.status || '—')));
+    return tr;
+  }));
+});
+
+dash.draw('shown', (el) => {
+  const rows = filteredRows();
+  el.textContent = rows ? fmt(rows.length) : '—';
+});
+
+for (const sel of document.querySelectorAll('#plan-filter')) {
+  sel.addEventListener('change', () => { dash.draw('rows'); dash.draw('shown'); });
+}
+</script>
+
+</body>
+</html>

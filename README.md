@@ -23,3 +23,17 @@
 
 > [!warning] ข้อมูลตัวอย่าง
 > ตัวเลขในแผนการตลาดและข้อมูลลูกค้าทั้ง 200 รายเป็นข้อมูลสุ่มสำหรับสาธิต ไม่ใช่ข้อมูลจริง
+
+## การทดสอบ
+
+GitHub Actions (`.github/workflows/tests.yml`) รันทุกครั้งที่ push เข้า `main` หรือเปิด Pull Request
+
+- **Obsidian files** (`tests/test_vault.py`): ตรวจว่าแคนวาสและไฟล์ `.base` ถูกต้อง, frontmatter ของโน้ตอ่านได้, ลิงก์ในแผนการตลาดไม่เสีย, โน้ตลูกค้ามีครบ 200 ราย (ฟรี 120 / จ่ายเงิน 80) และข้อมูลในแดชบอร์ดตรงกับโน้ต
+- **Web pages** (`tests/pages.mjs`): เปิดทั้ง 3 หน้าใน Chromium ที่ความกว้าง 1200px และ 400px แล้วตรวจว่าไม่มี error, ไม่ล้นด้านข้าง และแสดงเนื้อหาหลักครบ
+
+รันในเครื่อง:
+
+```bash
+pip install pyyaml pytest && pytest -q tests/test_vault.py
+npm install --no-save playwright && npx playwright install chromium && node tests/pages.mjs
+```

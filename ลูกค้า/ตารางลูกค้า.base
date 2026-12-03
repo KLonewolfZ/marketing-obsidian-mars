@@ -1,0 +1,107 @@
+filters:
+  and:
+    - file.hasTag("ลูกค้า")
+    - 'file.ext == "md"'
+
+formulas:
+  plan_label: 'if(plan == "Paid", "💳 จ่ายเงิน", "🆓 ใช้ฟรี")'
+  days_since_signup: 'if(signup_date, (today() - date(signup_date)).days, "")'
+  days_to_upgrade: 'if(upgrade_date, (date(upgrade_date) - date(signup_date)).days, "")'
+
+properties:
+  file.name:
+    displayName: "ลูกค้า"
+  note.plan:
+    displayName: "แผน"
+  note.package:
+    displayName: "แพ็กเกจ"
+  note.monthly_fee:
+    displayName: "ค่าบริการ/เดือน (บาท)"
+  note.signup_date:
+    displayName: "วันที่สมัคร"
+  note.upgrade_date:
+    displayName: "วันที่อัปเกรด"
+  formula.days_to_upgrade:
+    displayName: "ใช้เวลาอัปเกรด (วัน)"
+  note.status:
+    displayName: "สถานะ"
+  formula.plan_label:
+    displayName: "ประเภท"
+  formula.days_since_signup:
+    displayName: "สมัครมาแล้ว (วัน)"
+
+views:
+  - type: table
+    name: "ลูกค้าทั้งหมด"
+    groupBy:
+      property: plan
+      direction: DESC
+    sort:
+      - property: signup_date
+        direction: DESC
+    order:
+      - file.name
+      - formula.plan_label
+      - package
+      - monthly_fee
+      - signup_date
+      - upgrade_date
+      - formula.days_to_upgrade
+      - status
+    summaries:
+      file.name: Filled
+      monthly_fee: Sum
+
+  - type: table
+    name: "ใช้ฟรี"
+    filters:
+      and:
+        - 'plan == "Free"'
+    sort:
+      - property: signup_date
+        direction: ASC
+    order:
+      - file.name
+      - signup_date
+      - formula.days_since_signup
+      - status
+    summaries:
+      file.name: Filled
+      formula.days_since_signup: Average
+
+  - type: table
+    name: "จ่ายเงิน"
+    filters:
+      and:
+        - 'plan == "Paid"'
+    groupBy:
+      property: package
+      direction: ASC
+    sort:
+      - property: signup_date
+        direction: DESC
+    order:
+      - file.name
+      - package
+      - monthly_fee
+      - signup_date
+      - upgrade_date
+      - formula.days_to_upgrade
+      - status
+    summaries:
+      file.name: Filled
+      monthly_fee: Sum
+      formula.days_to_upgrade: Median
+
+  - type: kanban
+    name: "บอร์ดแผน"
+    groupBy:
+      property: note.plan
+      direction: ASC
+    groupOrder:
+      - Free
+      - Paid
+    order:
+      - file.name
+      - package
+      - signup_date

@@ -1,0 +1,4 @@
+*.zip
+.obsidian/workspace*.json
+.trash/
+.DS_Store

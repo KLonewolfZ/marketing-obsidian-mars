@@ -1,0 +1,672 @@
+{
+  "nodes": [
+    {
+      "id": "b056200bb6ac4979",
+      "type": "text",
+      "x": -200,
+      "y": -60,
+      "width": 400,
+      "height": 120,
+      "text": "# 📊 แผนการตลาด\nปี 2027",
+      "color": "6"
+    },
+    {
+      "id": "54cf9bb9528da9af",
+      "type": "text",
+      "x": 400,
+      "y": -865,
+      "width": 300,
+      "height": 80,
+      "text": "## 🎯 เป้าหมาย",
+      "color": "1"
+    },
+    {
+      "id": "e337fbe1e1a4a917",
+      "type": "text",
+      "x": 820,
+      "y": -1035,
+      "width": 360,
+      "height": 120,
+      "text": "**ยอดขาย**\nเพิ่มยอดขาย 25% ภายใน 12 เดือน"
+    },
+    {
+      "id": "2f9dbe7ef15caf4e",
+      "type": "text",
+      "x": 820,
+      "y": -885,
+      "width": 360,
+      "height": 120,
+      "text": "**การรับรู้แบรนด์**\nผู้ติดตามโซเชียล +50%"
+    },
+    {
+      "id": "ea44d6ec35a3c7f4",
+      "type": "text",
+      "x": 820,
+      "y": -735,
+      "width": 360,
+      "height": 120,
+      "text": "**ลูกค้าใหม่**\nลูกค้าใหม่ 1,000 รายต่อไตรมาส"
+    },
+    {
+      "id": "80670c6e5f699ba3",
+      "type": "text",
+      "x": 400,
+      "y": -365,
+      "width": 300,
+      "height": 80,
+      "text": "## 👥 กลุ่มเป้าหมาย",
+      "color": "2"
+    },
+    {
+      "id": "e3fcc83efb4f8d06",
+      "type": "text",
+      "x": 820,
+      "y": -535,
+      "width": 360,
+      "height": 120,
+      "text": "**ข้อมูลประชากร**\nอายุ 25–40 ปี · ทำงานในเมือง"
+    },
+    {
+      "id": "94e2fa232882e833",
+      "type": "text",
+      "x": 820,
+      "y": -385,
+      "width": 360,
+      "height": 120,
+      "text": "**พฤติกรรม**\nซื้อของออนไลน์ · ใช้มือถือเป็นหลัก"
+    },
+    {
+      "id": "c224b8d072eb6b8d",
+      "type": "text",
+      "x": 820,
+      "y": -235,
+      "width": 360,
+      "height": 120,
+      "text": "**Pain points**\nไม่มีเวลา · ต้องการความสะดวก"
+    },
+    {
+      "id": "ae6a17241a8c6936",
+      "type": "text",
+      "x": 400,
+      "y": 135,
+      "width": 300,
+      "height": 80,
+      "text": "## 🔍 วิเคราะห์ตลาด",
+      "color": "3"
+    },
+    {
+      "id": "7dd1f06a3249dc08",
+      "type": "text",
+      "x": 820,
+      "y": -35,
+      "width": 360,
+      "height": 120,
+      "text": "**SWOT**\n- จุดแข็ง (S)\n- จุดอ่อน (W)\n- โอกาส (O)\n- อุปสรรค (T)"
+    },
+    {
+      "id": "aee95ae1a25fd3e9",
+      "type": "text",
+      "x": 820,
+      "y": 115,
+      "width": 360,
+      "height": 120,
+      "text": "**คู่แข่ง**\nเปรียบเทียบราคา · จุดขาย · ช่องทาง"
+    },
+    {
+      "id": "018869f758b5e633",
+      "type": "text",
+      "x": 820,
+      "y": 265,
+      "width": 360,
+      "height": 120,
+      "text": "**เทรนด์ตลาด**\nสิ่งที่กำลังมาแรงในอุตสาหกรรม"
+    },
+    {
+      "id": "40ecb603e4120c74",
+      "type": "text",
+      "x": 400,
+      "y": 710,
+      "width": 300,
+      "height": 80,
+      "text": "## 🧩 ส่วนประสมการตลาด (4P)",
+      "color": "4"
+    },
+    {
+      "id": "d2f17264de82a251",
+      "type": "text",
+      "x": 820,
+      "y": 465,
+      "width": 360,
+      "height": 120,
+      "text": "**Product** สินค้า/บริการ และจุดเด่น"
+    },
+    {
+      "id": "795a11ce51779966",
+      "type": "text",
+      "x": 820,
+      "y": 615,
+      "width": 360,
+      "height": 120,
+      "text": "**Price** กลยุทธ์ราคา"
+    },
+    {
+      "id": "471778fccdd3e8a1",
+      "type": "text",
+      "x": 820,
+      "y": 765,
+      "width": 360,
+      "height": 120,
+      "text": "**Place** ช่องทางจัดจำหน่าย"
+    },
+    {
+      "id": "60dcfce389d3b4bc",
+      "type": "text",
+      "x": 820,
+      "y": 915,
+      "width": 360,
+      "height": 120,
+      "text": "**Promotion** การส่งเสริมการขาย"
+    },
+    {
+      "id": "1ac604640813bebe",
+      "type": "text",
+      "x": -700,
+      "y": -865,
+      "width": 300,
+      "height": 80,
+      "text": "## 📣 ช่องทางการตลาด",
+      "color": "5"
+    },
+    {
+      "id": "841ea9ff3d40338f",
+      "type": "text",
+      "x": -1180,
+      "y": -1110,
+      "width": 360,
+      "height": 120,
+      "text": "**โซเชียลมีเดีย**\nFacebook · Instagram · TikTok"
+    },
+    {
+      "id": "3d8c4f6ced7594b3",
+      "type": "text",
+      "x": -1180,
+      "y": -960,
+      "width": 360,
+      "height": 120,
+      "text": "**Content Marketing**\nบทความ · วิดีโอ · SEO"
+    },
+    {
+      "id": "d2a1886d62f0d4f5",
+      "type": "text",
+      "x": -1180,
+      "y": -810,
+      "width": 360,
+      "height": 120,
+      "text": "**โฆษณาออนไลน์**\nSearch Ads · Social Ads"
+    },
+    {
+      "id": "ecf4531a608fce38",
+      "type": "text",
+      "x": -1180,
+      "y": -660,
+      "width": 360,
+      "height": 120,
+      "text": "**ออฟไลน์**\nอีเวนต์ · พาร์ทเนอร์"
+    },
+    {
+      "id": "7b8c65cb455d4b7c",
+      "type": "text",
+      "x": -700,
+      "y": -365,
+      "width": 300,
+      "height": 80,
+      "text": "## 💰 งบประมาณ",
+      "color": "6"
+    },
+    {
+      "id": "cc5bfed94da85801",
+      "type": "text",
+      "x": -1180,
+      "y": -460,
+      "width": 360,
+      "height": 120,
+      "text": "**แบ่งตามช่องทาง**\nโซเชียล 40% · โฆษณา 35% · อีเวนต์ 25%"
+    },
+    {
+      "id": "82d773941fab1c4e",
+      "type": "text",
+      "x": -1180,
+      "y": -310,
+      "width": 360,
+      "height": 120,
+      "text": "**สำรองฉุกเฉิน**\n10% ของงบทั้งหมด"
+    },
+    {
+      "id": "bc463790bcb96eab",
+      "type": "text",
+      "x": -700,
+      "y": 135,
+      "width": 300,
+      "height": 80,
+      "text": "## 📈 วัดผล (KPI)",
+      "color": "4"
+    },
+    {
+      "id": "677adceb1130bb7a",
+      "type": "text",
+      "x": -1180,
+      "y": -110,
+      "width": 360,
+      "height": 120,
+      "text": "**CAC** ต้นทุนหาลูกค้าใหม่"
+    },
+    {
+      "id": "6017691eba695741",
+      "type": "text",
+      "x": -1180,
+      "y": 40,
+      "width": 360,
+      "height": 120,
+      "text": "**ROAS** ผลตอบแทนค่าโฆษณา"
+    },
+    {
+      "id": "334c1931bb58fc32",
+      "type": "text",
+      "x": -1180,
+      "y": 190,
+      "width": 360,
+      "height": 120,
+      "text": "**Conversion Rate** อัตราการซื้อ"
+    },
+    {
+      "id": "2ab42b71d01239c7",
+      "type": "text",
+      "x": -1180,
+      "y": 340,
+      "width": 360,
+      "height": 120,
+      "text": "**Engagement** การมีส่วนร่วม"
+    },
+    {
+      "id": "88a37e0d355c1ea4",
+      "type": "text",
+      "x": -700,
+      "y": 785,
+      "width": 300,
+      "height": 80,
+      "text": "## 🗓️ ไทม์ไลน์",
+      "color": "5"
+    },
+    {
+      "id": "271990db4ec88c51",
+      "type": "text",
+      "x": -1180,
+      "y": 540,
+      "width": 360,
+      "height": 120,
+      "text": "**Q1** วิจัยตลาด · วางแผน"
+    },
+    {
+      "id": "3f9bdd61803ebc8e",
+      "type": "text",
+      "x": -1180,
+      "y": 690,
+      "width": 360,
+      "height": 120,
+      "text": "**Q2** เปิดตัวแคมเปญ"
+    },
+    {
+      "id": "2bf0141653a0bd20",
+      "type": "text",
+      "x": -1180,
+      "y": 840,
+      "width": 360,
+      "height": 120,
+      "text": "**Q3** ขยายช่องทาง"
+    },
+    {
+      "id": "5e64a88e00a67935",
+      "type": "text",
+      "x": -1180,
+      "y": 990,
+      "width": 360,
+      "height": 120,
+      "text": "**Q4** สรุปผล · วางแผนปีถัดไป"
+    },
+    {
+      "id": "6a28d169a7fb8a48",
+      "type": "file",
+      "x": -200,
+      "y": 160,
+      "width": 400,
+      "height": 80,
+      "file": "Templates/ประชุมรายเดือน.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "1d61913d24278ced",
+      "fromNode": "b056200bb6ac4979",
+      "fromSide": "right",
+      "toNode": "54cf9bb9528da9af",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "1"
+    },
+    {
+      "id": "10bb49c79cb90060",
+      "fromNode": "54cf9bb9528da9af",
+      "fromSide": "right",
+      "toNode": "e337fbe1e1a4a917",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "1"
+    },
+    {
+      "id": "2f82c12cdc82f6a1",
+      "fromNode": "54cf9bb9528da9af",
+      "fromSide": "right",
+      "toNode": "2f9dbe7ef15caf4e",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "1"
+    },
+    {
+      "id": "3c7bb2f848fe9564",
+      "fromNode": "54cf9bb9528da9af",
+      "fromSide": "right",
+      "toNode": "ea44d6ec35a3c7f4",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "1"
+    },
+    {
+      "id": "fb5ace95f32e9f0d",
+      "fromNode": "b056200bb6ac4979",
+      "fromSide": "right",
+      "toNode": "80670c6e5f699ba3",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "2"
+    },
+    {
+      "id": "e0bb2df91e70a88f",
+      "fromNode": "80670c6e5f699ba3",
+      "fromSide": "right",
+      "toNode": "e3fcc83efb4f8d06",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "2"
+    },
+    {
+      "id": "a7210990d7f13158",
+      "fromNode": "80670c6e5f699ba3",
+      "fromSide": "right",
+      "toNode": "94e2fa232882e833",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "2"
+    },
+    {
+      "id": "1594488e2626fa35",
+      "fromNode": "80670c6e5f699ba3",
+      "fromSide": "right",
+      "toNode": "c224b8d072eb6b8d",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "2"
+    },
+    {
+      "id": "ccae12d1931ca8dc",
+      "fromNode": "b056200bb6ac4979",
+      "fromSide": "right",
+      "toNode": "ae6a17241a8c6936",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "3"
+    },
+    {
+      "id": "87ff8618f5c2045c",
+      "fromNode": "ae6a17241a8c6936",
+      "fromSide": "right",
+      "toNode": "7dd1f06a3249dc08",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "3"
+    },
+    {
+      "id": "e383fc88bafffb51",
+      "fromNode": "ae6a17241a8c6936",
+      "fromSide": "right",
+      "toNode": "aee95ae1a25fd3e9",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "3"
+    },
+    {
+      "id": "5f37dff3859c35c6",
+      "fromNode": "ae6a17241a8c6936",
+      "fromSide": "right",
+      "toNode": "018869f758b5e633",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "3"
+    },
+    {
+      "id": "6ad7ae4ee6269aab",
+      "fromNode": "b056200bb6ac4979",
+      "fromSide": "right",
+      "toNode": "40ecb603e4120c74",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "73efbf66a49d3b50",
+      "fromNode": "40ecb603e4120c74",
+      "fromSide": "right",
+      "toNode": "d2f17264de82a251",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "259305430e80b4f3",
+      "fromNode": "40ecb603e4120c74",
+      "fromSide": "right",
+      "toNode": "795a11ce51779966",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "3deb1352269b8acb",
+      "fromNode": "40ecb603e4120c74",
+      "fromSide": "right",
+      "toNode": "471778fccdd3e8a1",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "3fc57a15c362f7d0",
+      "fromNode": "40ecb603e4120c74",
+      "fromSide": "right",
+      "toNode": "60dcfce389d3b4bc",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "62df1bca0dd4083e",
+      "fromNode": "b056200bb6ac4979",
+      "fromSide": "left",
+      "toNode": "1ac604640813bebe",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "f1d3e3ed2b857df0",
+      "fromNode": "1ac604640813bebe",
+      "fromSide": "left",
+      "toNode": "841ea9ff3d40338f",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "3d0fd147d9c058c2",
+      "fromNode": "1ac604640813bebe",
+      "fromSide": "left",
+      "toNode": "3d8c4f6ced7594b3",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "ad47a08e83337932",
+      "fromNode": "1ac604640813bebe",
+      "fromSide": "left",
+      "toNode": "d2a1886d62f0d4f5",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "274388c00ec044d0",
+      "fromNode": "1ac604640813bebe",
+      "fromSide": "left",
+      "toNode": "ecf4531a608fce38",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "bbef366d8c9c5d13",
+      "fromNode": "b056200bb6ac4979",
+      "fromSide": "left",
+      "toNode": "7b8c65cb455d4b7c",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "6"
+    },
+    {
+      "id": "bee2f67ccb085f27",
+      "fromNode": "7b8c65cb455d4b7c",
+      "fromSide": "left",
+      "toNode": "cc5bfed94da85801",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "6"
+    },
+    {
+      "id": "58478ce7a78cbe30",
+      "fromNode": "7b8c65cb455d4b7c",
+      "fromSide": "left",
+      "toNode": "82d773941fab1c4e",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "6"
+    },
+    {
+      "id": "2dfb2d58e8ba5087",
+      "fromNode": "b056200bb6ac4979",
+      "fromSide": "left",
+      "toNode": "bc463790bcb96eab",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "2c3fb924b48e956e",
+      "fromNode": "bc463790bcb96eab",
+      "fromSide": "left",
+      "toNode": "677adceb1130bb7a",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "6851eb246ec3bb88",
+      "fromNode": "bc463790bcb96eab",
+      "fromSide": "left",
+      "toNode": "6017691eba695741",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "197352b96a0c9caf",
+      "fromNode": "bc463790bcb96eab",
+      "fromSide": "left",
+      "toNode": "334c1931bb58fc32",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "258440357270a32c",
+      "fromNode": "bc463790bcb96eab",
+      "fromSide": "left",
+      "toNode": "2ab42b71d01239c7",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "e6f7906813241e2c",
+      "fromNode": "b056200bb6ac4979",
+      "fromSide": "left",
+      "toNode": "88a37e0d355c1ea4",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "8679163b11d09d69",
+      "fromNode": "88a37e0d355c1ea4",
+      "fromSide": "left",
+      "toNode": "271990db4ec88c51",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "5096500a8c4cab8b",
+      "fromNode": "88a37e0d355c1ea4",
+      "fromSide": "left",
+      "toNode": "3f9bdd61803ebc8e",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "620d0a7d461835bd",
+      "fromNode": "88a37e0d355c1ea4",
+      "fromSide": "left",
+      "toNode": "2bf0141653a0bd20",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "3ba2fd8467a3add8",
+      "fromNode": "88a37e0d355c1ea4",
+      "fromSide": "left",
+      "toNode": "5e64a88e00a67935",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "003d10eda6d831a4",
+      "fromNode": "b056200bb6ac4979",
+      "fromSide": "bottom",
+      "toNode": "6a28d169a7fb8a48",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "ติดตามผลในประชุมรายเดือน"
+    }
+  ]
+}

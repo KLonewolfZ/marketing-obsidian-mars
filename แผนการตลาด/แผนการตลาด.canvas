@@ -1,0 +1,168 @@
+{
+  "nodes": [
+    {
+      "id": "4ba436915c9fe6fb",
+      "type": "file",
+      "x": -300,
+      "y": -250,
+      "width": 600,
+      "height": 500,
+      "file": "แผนการตลาด/หัวข้อ/00 ภาพรวมแผนการตลาด.md",
+      "color": "6"
+    },
+    {
+      "id": "383b8a3f43b2e6a6",
+      "type": "file",
+      "x": 450,
+      "y": -930,
+      "width": 560,
+      "height": 420,
+      "file": "แผนการตลาด/หัวข้อ/01 เป้าหมาย.md",
+      "color": "1"
+    },
+    {
+      "id": "4a943123816e6cc2",
+      "type": "file",
+      "x": 450,
+      "y": -450,
+      "width": 560,
+      "height": 420,
+      "file": "แผนการตลาด/หัวข้อ/02 กลุ่มเป้าหมาย.md",
+      "color": "2"
+    },
+    {
+      "id": "742809ea7c299da7",
+      "type": "file",
+      "x": 450,
+      "y": 30,
+      "width": 560,
+      "height": 420,
+      "file": "แผนการตลาด/หัวข้อ/03 วิเคราะห์ตลาด.md",
+      "color": "3"
+    },
+    {
+      "id": "a876a22ef958dc86",
+      "type": "file",
+      "x": 450,
+      "y": 510,
+      "width": 560,
+      "height": 420,
+      "file": "แผนการตลาด/หัวข้อ/04 ส่วนประสมการตลาด 4P.md",
+      "color": "4"
+    },
+    {
+      "id": "f0900a1d76ab28a2",
+      "type": "file",
+      "x": -1010,
+      "y": -930,
+      "width": 560,
+      "height": 420,
+      "file": "แผนการตลาด/หัวข้อ/05 ช่องทางการตลาด.md",
+      "color": "5"
+    },
+    {
+      "id": "f1d10b4355984d0d",
+      "type": "file",
+      "x": -1010,
+      "y": -450,
+      "width": 560,
+      "height": 420,
+      "file": "แผนการตลาด/หัวข้อ/06 งบประมาณ.md",
+      "color": "6"
+    },
+    {
+      "id": "f23ff2ece5631a6a",
+      "type": "file",
+      "x": -1010,
+      "y": 30,
+      "width": 560,
+      "height": 420,
+      "file": "แผนการตลาด/หัวข้อ/07 วัดผล KPI.md",
+      "color": "4"
+    },
+    {
+      "id": "87a8faee31b3544c",
+      "type": "file",
+      "x": -1010,
+      "y": 510,
+      "width": 560,
+      "height": 420,
+      "file": "แผนการตลาด/หัวข้อ/08 ไทม์ไลน์.md",
+      "color": "5"
+    }
+  ],
+  "edges": [
+    {
+      "id": "240c745a432648e6",
+      "fromNode": "4ba436915c9fe6fb",
+      "fromSide": "right",
+      "toNode": "383b8a3f43b2e6a6",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "1"
+    },
+    {
+      "id": "6576294a154ee443",
+      "fromNode": "4ba436915c9fe6fb",
+      "fromSide": "right",
+      "toNode": "4a943123816e6cc2",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "2"
+    },
+    {
+      "id": "aa2adabf54e0a93b",
+      "fromNode": "4ba436915c9fe6fb",
+      "fromSide": "right",
+      "toNode": "742809ea7c299da7",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "3"
+    },
+    {
+      "id": "98ae79b492990023",
+      "fromNode": "4ba436915c9fe6fb",
+      "fromSide": "right",
+      "toNode": "a876a22ef958dc86",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "f33d12092e950c56",
+      "fromNode": "4ba436915c9fe6fb",
+      "fromSide": "left",
+      "toNode": "f0900a1d76ab28a2",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    },
+    {
+      "id": "00a8dbfbcabcd59b",
+      "fromNode": "4ba436915c9fe6fb",
+      "fromSide": "left",
+      "toNode": "f1d10b4355984d0d",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "6"
+    },
+    {
+      "id": "0756e42474feb7df",
+      "fromNode": "4ba436915c9fe6fb",
+      "fromSide": "left",
+      "toNode": "f23ff2ece5631a6a",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "4"
+    },
+    {
+      "id": "6504cf63b0777378",
+      "fromNode": "4ba436915c9fe6fb",
+      "fromSide": "left",
+      "toNode": "87a8faee31b3544c",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "color": "5"
+    }
+  ]
+}
